@@ -1,0 +1,377 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Cooper Hall — Network & Security Operations | AWS | Linux | Relocating to Jacksonville, FL (May 2026)" />
+  <title>Cooper Hall | Cloud & Security</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a33;
+      --ink:#e8eefc;
+      --muted:#b9c6ea;
+      --soft:#1a2a52;
+      --accent:#7aa2ff;
+      --accent2:#42d3a8;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 980px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(122,162,255,.25), transparent 55%),
+        radial-gradient(900px 600px at 85% 15%, rgba(66,211,168,.18), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, rgba(122,162,255,.12), transparent 65%),
+        var(--bg);
+      line-height:1.45;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max); margin:0 auto; padding:32px 18px 60px}
+    .topbar{
+      display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; justify-content:space-between;
+      padding:18px 18px 14px;
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(15,26,51,.92), rgba(15,26,51,.65));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .name{font-size:30px; font-weight:800; letter-spacing:.2px; margin:0}
+    .subtitle{margin:6px 0 0; color:var(--muted)}
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(26,42,82,.55);
+      color:var(--muted);
+      font-size:12.5px;
+      white-space:nowrap;
+    }
+    .pill strong{color:var(--ink); font-weight:700}
+    .contact{
+      display:grid; gap:8px; min-width:260px;
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(26,42,82,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .contact .row{display:flex; gap:10px; align-items:center; color:var(--muted); font-size:13.5px}
+    .contact .k{
+      width:86px; color:rgba(232,238,252,.9);
+      font-family:var(--mono); font-size:12px;
+      opacity:.85;
+    }
+
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:16px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns: 1fr}
+      .contact{width:100%}
+    }
+
+    .card{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(15,26,51,.70);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:16px;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+      color: rgba(232,238,252,.95);
+    }
+    .card h3{
+      margin:0;
+      font-size:15.5px;
+      color: rgba(232,238,252,.98);
+    }
+    .meta{
+      margin-top:6px;
+      color: var(--muted);
+      font-size:13.5px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+    .dot::before{content:"•"; margin:0 10px 0 2px; color:rgba(185,198,234,.65)}
+    .list{margin:10px 0 0; padding-left:18px; color: rgba(232,238,252,.92)}
+    .list li{margin:7px 0}
+    .muted{color:var(--muted)}
+    .taggrid{
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .tag{
+      font-size:12.5px;
+      padding:7px 10px;
+      border-radius:12px;
+      background: rgba(26,42,82,.45);
+      border: 1px solid rgba(255,255,255,.08);
+      color: rgba(232,238,252,.92);
+    }
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 520px){
+      .split{grid-template-columns:1fr}
+      .name{font-size:26px}
+    }
+    .foot{
+      margin-top:16px;
+      color: rgba(185,198,234,.75);
+      font-size:12.5px;
+      text-align:center;
+    }
+    .btnrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(122,162,255,.24), rgba(26,42,82,.55));
+      color: var(--ink);
+      font-weight:700;
+      font-size:13.5px;
+      min-width: 160px;
+    }
+    .btn.secondary{
+      background: rgba(26,42,82,.45);
+      font-weight:650;
+      color: rgba(232,238,252,.92);
+    }
+
+    /* Print-friendly */
+    @media print {
+      body{background:#fff; color:#111}
+      a{color:#111; text-decoration:none}
+      .wrap{max-width:none; padding:0}
+      .topbar,.card{box-shadow:none; background:#fff; border:1px solid #ddd}
+      .pill,.tag,.contact{border:1px solid #ddd; background:#fff; color:#333}
+      .subtitle,.muted,.meta,.foot{color:#333}
+      .btnrow{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="topbar">
+      <div>
+        <h1 class="name">Cooper Hall</h1>
+        <p class="subtitle">
+          Network & Security Operations • MSP Experience • Cloud Networking & Security
+        </p>
+        <div class="pillrow">
+          <span class="pill"><strong>Relocating:</strong> Jacksonville, FL (May 2026)</span>
+          <span class="pill"><strong>Current:</strong> Hurricane, UT</span>
+          <span class="pill"><strong>Focus:</strong> NOC / SOC / Cloud Ops</span>
+        </div>
+
+        <div class="btnrow">
+          <!-- Replace href values when you have a domain / PDF hosted -->
+          <a class="btn" href="#" onclick="window.print(); return false;">Print / Save PDF</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/cooper-hall-92b861294" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="contact" aria-label="Contact">
+        <div class="row"><span class="k">Phone</span><span>(435) 319-7554</span></div>
+        <div class="row"><span class="k">Email</span><span><a href="mailto:20hallcoos@gmail.com">20hallcoos@gmail.com</a></span></div>
+        <div class="row"><span class="k">LinkedIn</span><span><a href="https://www.linkedin.com/in/cooper-hall-92b861294" target="_blank" rel="noreferrer">cooper-hall-92b861294</a></span></div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h2>Summary</h2>
+        <p class="muted" style="margin:0;">
+          Network and security operations professional with hands-on MSP experience supporting multi-site environments,
+          troubleshooting network infrastructure, and assisting in incident response workflows. Skilled in VLAN segmentation,
+          network diagnostics, wireless infrastructure, and operational reliability. Strong foundation in cloud networking and
+          security principles supported by multiple certifications and real-world IT experience.
+        </p>
+
+        <div style="height:14px"></div>
+
+        <h2>Professional Experience</h2>
+
+        <div>
+          <h3>Network Technician — Fiberwave Technologies</h3>
+          <div class="meta">
+            <span>Jul 2024 – Present</span><span class="dot"></span><span>St. George, UT</span>
+          </div>
+          <p class="muted" style="margin:10px 0 0;">
+            Support MSP clients across multiple industries by maintaining network connectivity, troubleshooting infrastructure issues,
+            and assisting with incident response and service reliability.
+          </p>
+
+          <ul class="list">
+            <li>Troubleshoot L1–L3 connectivity issues including VLAN segmentation, routing failures, DHCP/DNS issues, gateway outages, and wireless performance degradation.</li>
+            <li>Deploy, configure, and maintain routers, switches, and controller-managed wireless networks (UniFi, Mikrotik, Ruckus) across multi-site environments.</li>
+            <li>Monitor network performance and resolve latency, packet loss, and throughput issues to maintain uptime and service reliability.</li>
+            <li>Assist in outage investigations and escalate incidents following ITIL-aligned processes.</li>
+            <li>Maintain firmware, apply security configurations, and support firewall rule adjustments to improve network security posture.</li>
+            <li>Document network configurations, changes, and remediation steps to support operational continuity.</li>
+            <li>Coordinate with vendors and stakeholders during deployments and infrastructure updates to minimize service disruption.</li>
+            <li>Support cabling infrastructure deployments including fiber and CAT runs for new site builds and expansions.</li>
+          </ul>
+
+          <h3 style="margin-top:14px;">Security & Monitoring Support</h3>
+          <ul class="list">
+            <li>Identified anomalous network behavior and escalated potential security concerns.</li>
+            <li>Assisted with firewall policy adjustments, endpoint protection configuration, and compliance documentation.</li>
+            <li>Documented incident details and remediation steps to support repeatable response procedures.</li>
+            <li>Supported network connectivity for cloud-based services and secure remote access environments.</li>
+          </ul>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="split">
+          <div>
+            <h3>CNC Machinist — NextGen Aeronautics</h3>
+            <div class="meta">
+              <span>Oct 2023 – Jul 2024</span><span class="dot"></span><span>St. George, UT</span>
+            </div>
+            <ul class="list">
+              <li>Followed strict SOPs, QA controls, and regulated processes supporting compliance, documentation, and operational precision.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>CNC Machinist — Safariland</h3>
+            <div class="meta">
+              <span>Oct 2022 – Jun 2023</span><span class="dot"></span><span>Jacksonville, FL</span>
+            </div>
+            <ul class="list">
+              <li>Operated in a safety-critical environment requiring attention to detail, procedural accuracy, and reliability.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>Certifications</h2>
+        <div class="taggrid" aria-label="Certifications">
+          <span class="tag">AWS Certified Cloud Practitioner (2026–2029)</span>
+          <span class="tag">CompTIA Security+ (2025–2028)</span>
+          <span class="tag">CompTIA Network+ (2024–2028)</span>
+          <span class="tag">CompTIA Cloud+ (2025–2028)</span>
+          <span class="tag">CompTIA A+ (2024–2028)</span>
+          <span class="tag">ITIL 4 Foundation (2024)</span>
+          <span class="tag">Linux Essentials (LPI)</span>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <h2>Core Skills</h2>
+
+        <h3 style="margin-top:2px;">Networking</h3>
+        <div class="taggrid">
+          <span class="tag">TCP/IP</span>
+          <span class="tag">VLAN segmentation</span>
+          <span class="tag">DHCP / DNS</span>
+          <span class="tag">Routing fundamentals</span>
+          <span class="tag">Network diagnostics</span>
+          <span class="tag">Wireless infrastructure</span>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <h3>Security</h3>
+        <div class="taggrid">
+          <span class="tag">Log analysis</span>
+          <span class="tag">SIEM fundamentals</span>
+          <span class="tag">IDS/IPS concepts</span>
+          <span class="tag">Endpoint protection</span>
+          <span class="tag">Vulnerability scanning basics</span>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <h3>Tools & Technologies</h3>
+        <div class="taggrid">
+          <span class="tag">Linux CLI (ip, arp, traceroute, netstat)</span>
+          <span class="tag">UniFi</span>
+          <span class="tag">Mikrotik</span>
+          <span class="tag">Ruckus</span>
+          <span class="tag">Firewall fundamentals</span>
+          <span class="tag">Network monitoring</span>
+          <span class="tag">Diagnostics</span>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <h3>Cloud</h3>
+        <div class="taggrid">
+          <span class="tag">AWS Cloud Practitioner</span>
+          <span class="tag">VPC & subnet fundamentals</span>
+          <span class="tag">IAM security principles</span>
+          <span class="tag">Hybrid connectivity concepts</span>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <h3>IT Operations</h3>
+        <div class="taggrid">
+          <span class="tag">ITIL workflows</span>
+          <span class="tag">Incident escalation</span>
+          <span class="tag">Documentation</span>
+          <span class="tag">Ticketing systems</span>
+          <span class="tag">Service reliability</span>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <h3>Automation</h3>
+        <div class="taggrid">
+          <span class="tag">Python scripting</span>
+          <span class="tag">Operational efficiency</span>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <h2>Education</h2>
+        <p class="muted" style="margin:0;">
+          <strong style="color:var(--ink);">B.S., Cloud &amp; Network Engineering – AWS Pathway</strong><br/>
+          Western Governors University<br/>
+          Expected Graduation: Summer 2026
+        </p>
+
+        <div style="height:14px"></div>
+
+        <h2>Project</h2>
+        <p class="muted" style="margin:0;">
+          <strong style="color:var(--ink);">AWS Secure EC2 Resume Site</strong><br/>
+          Hosted this resume page on an AWS EC2 instance using Nginx. Implemented security group hardening and basic monitoring.
+        </p>
+      </aside>
+    </section>
+
+    <div class="foot">
+      Hosted on AWS EC2 • Nginx • Amazon Linux • Last updated: Feb 2026
+    </div>
+  </main>
+</body>
+</html>
